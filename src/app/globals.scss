@@ -1,0 +1,18 @@
+/* CSS Reset + Base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-smooth: always; -webkit-font-smoothing: antialiased; color: #1e1e1e; }
+
+:root {
+  --max-w: 1120px;
+}
+
+@import "../styles/variables";
+@import "../styles/mixins";
+
+a { color: $primary; text-decoration: none; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 1rem; }
+
+.btn {
+  @include button-base;
+}

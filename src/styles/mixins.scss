@@ -1,0 +1,49 @@
+@use "./variables" as v;
+
+@mixin card {
+  background: white;
+  border: 1px solid v.$border;
+  box-shadow: v.$shadow-card;
+  border-radius: v.$radius-2xl;
+}
+
+@mixin input {
+  width: 100%;
+  padding: 0.875rem 0.9rem;
+  border: 1px solid v.$border;
+  border-radius: 12px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color .15s ease;
+
+  &::placeholder { color: v.$text-500; }
+  &:focus { border-color: v.$primary; box-shadow: 0 0 0 4px rgba(0,167,179,.08); }
+  &[aria-invalid="true"] { border-color: v.$danger; }
+}
+
+@mixin label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: .4rem;
+  display: inline-block;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: v.$primary;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background .15s ease, transform .04s ease;
+
+  &:hover { background: v.$primary-700; }
+  &:active { transform: translateY(1px); }
+  &:disabled { opacity: .6; cursor: not-allowed; }
+}
